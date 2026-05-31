@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global English Resource Finder</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --hover-color: #1d4ed8;
+            --bg-color: #f3f4f6;
+            --container-bg: #ffffff;
+            --text-color: #1f2937;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .search-container {
+            background-color: var(--container-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        p.subtitle {
+            color: #6b7280;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus, select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: var(--hover-color);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .footer-note {
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="search-container">
+        <h1>Buscador Maestro de Inglés</h1>
+        <p class="subtitle">Explora toda la red en busca de materiales, cursos y PDFs abiertos.</p>
+
+        <div class="input-group">
+            <input type="text" id="keyword" placeholder="¿Qué tema buscas? Ej. Business vocabulary, Present Perfect..." required>
+            
+            <select id="resourceType">
+                <option value="pdf">Documentos y Libros (PDF)</option>
+                <option value="course_yt">Cursos Completos (YouTube)</option>
+                <option value="phonetics">Fonética Americana y Pronunciación (Videos)</option>
+                <option value="grammar">Gramática Profesional (Material Académico)</option>
+                <option value="open_courses">Cursos Abiertos Universitarios (MOOCs)</option>
+            </select>
+        </div>
+
+        <button onclick="executeSearch()">Buscar Recursos Globales</button>
+
+        <div class="footer-note">
+            Este motor utiliza operadores de búsqueda avanzada para filtrar el ruido de internet.
+        </div>
+    </div>
+
+    <script>
+        function executeSearch() {
+            const keyword = document.getElementById('keyword').value.trim();
+            const type = document.getElementById('resourceType').value;
+            
+            if (!keyword) {
+                alert("Por favor, ingresa un tema a buscar.");
+                return;
+            }
+
+            let searchUrl = "";
+            let query = encodeURIComponent(keyword);
+
+            // Lógica de inyección de operadores avanzados (Dorking)
+            switch(type) {
+                case 'pdf':
+                    // Busca solo archivos PDF relacionados con el tema y el aprendizaje del inglés
+                    searchUrl = `https://www.google.com/search?q=${query}+filetype:pdf+(english+OR+esl+OR+grammar+OR+vocabulary)`;
+                    break;
+                case 'course_yt':
+                    // Busca en YouTube forzando que el título contenga "full course" o "curso completo"
+                    searchUrl = `https://www.youtube.com/results?search_query=${query}+intitle:"full+course"+OR+intitle:"curso+completo"+english`;
+                    break;
+                case 'phonetics':
+                    // Enfocado en fonética y pronunciación americana
+                    searchUrl = `https://www.youtube.com/results?search_query=${query}+american+english+pronunciation+phonetics+accent`;
+                    break;
+                case 'grammar':
+                    // Filtra sitios educativos (.edu) o guías de gramática profesional
+                    searchUrl = `https://www.google.com/search?q=${query}+english+grammar+guide+site:.edu+OR+filetype:pdf`;
+                    break;
+                case 'open_courses':
+                    // Busca en plataformas de cursos abiertos como Coursera, edX, MIT OpenCourseWare
+                    searchUrl = `https://www.google.com/search?q=${query}+english+course+(site:coursera.org+OR+site:edx.org+OR+site:ocw.mit.edu)`;
+                    break;
+                default:
+                    searchUrl = `https://www.google.com/search?q=${query}+learn+english`;
+            }
+
+            // Abre los resultados en una nueva pestaña
+            window.open(searchUrl, '_blank');
+        }
+
+        // Permitir buscar presionando "Enter"
+        document.getElementById("keyword").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                executeSearch();
+            }
+        });
+    </script>
+
+</body>
+</html>
