@@ -3,176 +3,306 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global English Resource Finder</title>
+    <title>English Mastery | Virtual Campus</title>
     <style>
         :root {
-            --primary-color: #2563eb;
-            --hover-color: #1d4ed8;
-            --bg-color: #f3f4f6;
-            --container-bg: #ffffff;
-            --text-color: #1f2937;
+            --bg-dark: #0f172a;
+            --panel-bg: #1e293b;
+            --primary: #3b82f6;
+            --success: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
         }
 
         body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
+            font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
             margin: 0;
+            display: flex;
+            height: 100vh;
         }
 
-        .search-container {
-            background-color: var(--container-bg);
-            padding: 2.5rem;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            width: 100%;
-            max-width: 600px;
-            text-align: center;
-        }
-
-        h1 {
-            margin-top: 0;
-            font-size: 1.8rem;
-            color: var(--primary-color);
-        }
-
-        p.subtitle {
-            color: #6b7280;
-            margin-bottom: 2rem;
-            font-size: 0.95rem;
-        }
-
-        .input-group {
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 260px;
+            background-color: var(--panel-bg);
+            padding: 2rem 1rem;
+            border-right: 1px solid #334155;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
+            gap: 1.5rem;
         }
 
-        input[type="text"], select {
-            width: 100%;
-            padding: 0.8rem;
-            border: 1px solid #d1d5db;
+        .sidebar h2 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin: 0 0 1rem 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-item {
+            padding: 0.8rem 1rem;
+            background-color: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
             border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
             font-size: 1rem;
-            box-sizing: border-box;
-            outline: none;
-            transition: border-color 0.3s;
         }
 
-        input[type="text"]:focus, select:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        .nav-item.active, .nav-item:hover {
+            background-color: rgba(59, 130, 246, 0.1);
+            border-color: var(--primary);
+            color: var(--text-main);
         }
 
-        button {
-            background-color: var(--primary-color);
-            color: white;
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 3rem;
+            overflow-y: auto;
+        }
+
+        .module-header {
+            margin-bottom: 3rem;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 1rem;
+        }
+
+        .module-header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2.5rem;
+        }
+
+        .module-header p {
+            color: var(--text-muted);
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        /* Interactive Lab Area */
+        .lab-container {
+            background-color: var(--panel-bg);
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 800px;
+        }
+
+        .phrase-box {
+            background-color: var(--bg-dark);
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        button.action-btn {
+            padding: 1rem 2rem;
             border: none;
-            padding: 1rem;
             border-radius: 8px;
             font-size: 1.1rem;
-            font-weight: bold;
+            font-weight: 600;
             cursor: pointer;
-            width: 100%;
-            transition: background-color 0.3s, transform 0.1s;
+            transition: transform 0.1s, opacity 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
-        button:hover {
-            background-color: var(--hover-color);
+        button.action-btn:active {
+            transform: scale(0.95);
         }
 
-        button:active {
-            transform: scale(0.98);
+        .btn-listen {
+            background-color: #475569;
+            color: white;
         }
 
-        .footer-note {
-            margin-top: 1.5rem;
-            font-size: 0.8rem;
-            color: #9ca3af;
+        .btn-speak {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-speak.recording {
+            background-color: #ef4444;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Feedback Section */
+        .feedback-area {
+            text-align: center;
+            min-height: 80px;
+        }
+
+        .user-speech {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .score-display {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .score-excellent { color: var(--success); }
+        .score-good { color: #eab308; }
+        .score-poor { color: #ef4444; }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
         }
     </style>
 </head>
 <body>
 
-    <div class="search-container">
-        <h1>Buscador Maestro de Inglés</h1>
-        <p class="subtitle">Explora toda la red en busca de materiales, cursos y PDFs abiertos.</p>
+    <aside class="sidebar">
+        <h2>English Campus</h2>
+        <button class="nav-item active">Laboratorio de Fonética</button>
+        <button class="nav-item">Estructura Gramatical</button>
+        <button class="nav-item">Simulador de Conversación</button>
+        <button class="nav-item">Vocabulario Profesional</button>
+    </aside>
 
-        <div class="input-group">
-            <input type="text" id="keyword" placeholder="¿Qué tema buscas? Ej. Business vocabulary, Present Perfect..." required>
+    <main class="main-content">
+        <div class="module-header">
+            <h1>Phonetics & Pronunciation Lab</h1>
+            <p>Escucha, repite y perfecciona tu acento profesional americano mediante análisis de voz.</p>
+        </div>
+
+        <div class="lab-container">
+            <div class="phrase-box" id="target-phrase">
+                Strategic planning requires a clear and objective vision.
+            </div>
+
+            <div class="controls">
+                <button class="action-btn btn-listen" onclick="speakPhrase()">
+                    🔊 Escuchar Pronunciación
+                </button>
+                <button class="action-btn btn-speak" id="record-btn" onclick="startEvaluation()">
+                    🎙️ Grabar mi Voz
+                </button>
+            </div>
+
+            <div class="feedback-area">
+                <div class="user-speech" id="user-result">Tu pronunciación aparecerá aquí...</div>
+                <div class="score-display" id="score-result"></div>
+            </div>
             
-            <select id="resourceType">
-                <option value="pdf">Documentos y Libros (PDF)</option>
-                <option value="course_yt">Cursos Completos (YouTube)</option>
-                <option value="phonetics">Fonética Americana y Pronunciación (Videos)</option>
-                <option value="grammar">Gramática Profesional (Material Académico)</option>
-                <option value="open_courses">Cursos Abiertos Universitarios (MOOCs)</option>
-            </select>
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="nav-item" onclick="nextPhrase()" style="border: 1px solid #475569;">Siguiente Ejercicio ➔</button>
+            </div>
         </div>
-
-        <button onclick="executeSearch()">Buscar Recursos Globales</button>
-
-        <div class="footer-note">
-            Este motor utiliza operadores de búsqueda avanzada para filtrar el ruido de internet.
-        </div>
-    </div>
+    </main>
 
     <script>
-        function executeSearch() {
-            const keyword = document.getElementById('keyword').value.trim();
-            const type = document.getElementById('resourceType').value;
-            
-            if (!keyword) {
-                alert("Por favor, ingresa un tema a buscar.");
-                return;
-            }
+        // Diccionario de ejercicios con enfoque profesional
+        const phrases = [
+            "Strategic planning requires a clear and objective vision.",
+            "Effective communication is essential for leadership.",
+            "We need to optimize the operational workflow today.",
+            "The analytical data provides valuable insights."
+        ];
+        
+        let currentPhraseIndex = 0;
+        const targetPhraseEl = document.getElementById('target-phrase');
+        const userResultEl = document.getElementById('user-result');
+        const scoreResultEl = document.getElementById('score-result');
+        const recordBtn = document.getElementById('record-btn');
 
-            let searchUrl = "";
-            let query = encodeURIComponent(keyword);
+        // Inicializar el motor de reconocimiento de voz
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition;
 
-            // Lógica de inyección de operadores avanzados (Dorking)
-            switch(type) {
-                case 'pdf':
-                    // Busca solo archivos PDF relacionados con el tema y el aprendizaje del inglés
-                    searchUrl = `https://www.google.com/search?q=${query}+filetype:pdf+(english+OR+esl+OR+grammar+OR+vocabulary)`;
-                    break;
-                case 'course_yt':
-                    // Busca en YouTube forzando que el título contenga "full course" o "curso completo"
-                    searchUrl = `https://www.youtube.com/results?search_query=${query}+intitle:"full+course"+OR+intitle:"curso+completo"+english`;
-                    break;
-                case 'phonetics':
-                    // Enfocado en fonética y pronunciación americana
-                    searchUrl = `https://www.youtube.com/results?search_query=${query}+american+english+pronunciation+phonetics+accent`;
-                    break;
-                case 'grammar':
-                    // Filtra sitios educativos (.edu) o guías de gramática profesional
-                    searchUrl = `https://www.google.com/search?q=${query}+english+grammar+guide+site:.edu+OR+filetype:pdf`;
-                    break;
-                case 'open_courses':
-                    // Busca en plataformas de cursos abiertos como Coursera, edX, MIT OpenCourseWare
-                    searchUrl = `https://www.google.com/search?q=${query}+english+course+(site:coursera.org+OR+site:edx.org+OR+site:ocw.mit.edu)`;
-                    break;
-                default:
-                    searchUrl = `https://www.google.com/search?q=${query}+learn+english`;
-            }
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.lang = 'en-US'; // Forzar la evaluación en Inglés Americano
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
 
-            // Abre los resultados en una nueva pestaña
-            window.open(searchUrl, '_blank');
+            recognition.onresult = (event) => {
+                const userSpeech = event.results[0][0].transcript;
+                userResultEl.textContent = `Dijiste: "${userSpeech}"`;
+                evaluateSpeech(userSpeech, phrases[currentPhraseIndex]);
+            };
+
+            recognition.onspeechend = () => {
+                recognition.stop();
+                recordBtn.classList.remove('recording');
+                recordBtn.innerHTML = '🎙️ Grabar mi Voz';
+            };
+
+            recognition.onerror = (event) => {
+                userResultEl.textContent = 'Error al detectar el micrófono. Asegúrate de dar permisos.';
+                recordBtn.classList.remove('recording');
+                recordBtn.innerHTML = '🎙️ Grabar mi Voz';
+            };
+        } else {
+            userResultEl.textContent = "Tu navegador no soporta el reconocimiento de voz. Usa Chrome o Edge.";
         }
 
-        // Permitir buscar presionando "Enter"
-        document.getElementById("keyword").addEventListener("keypress", function(event) {
-            if (event.key === "Enter") {
-                event.preventDefault();
-                executeSearch();
+        // Función para que el navegador hable con acento americano
+        function speakPhrase() {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(phrases[currentPhraseIndex]);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.85; // Un poco más lento para escuchar la dicción
+                window.speechSynthesis.speak(utterance);
             }
-        });
-    </script>
+        }
 
+        // Iniciar la grabación
+        function startEvaluation() {
+            if (!recognition) return;
+            userResultEl.textContent = 'Escuchando...';
+            scoreResultEl.textContent = '';
+            recordBtn.classList.add('recording');
+            recordBtn.innerHTML = '🔴 Grabando...';
+            recognition.start();
+        }
+
+        // Motor de evaluación simple (Comparación de strings)
+        function evaluateSpeech(spoken, target) {
+            // Limpieza básica de strings para comparar
+            const cleanSpoken = spoken.toLowerCase().replace(/[.,!?]/g, '').trim();
+            const cleanTarget = target.toLowerCase().replace(/[.,!?]/g, '').trim();
+            
+            if (cleanSpoken === cleanTarget) {
+                scoreResultEl.textContent = "¡Precisión del 100%! Excelente.";
+                scoreResultEl.className = "score-display score-excellent";
+            } else if (cleanTarget.includes(cleanSpoken) || cleanSpoken.includes(cleanTarget)) {
+                scoreResultEl.textContent = "Buen intento. Trata de pronunciar cada sílaba claramente.";
+                scoreResultEl.className = "score-display score-good";
+            } else {
+                scoreResultEl.textContent = "Hay detalles por mejorar. Escucha el audio e intenta de nuevo.";
+                scoreResultEl.className = "score-display score-poor";
+            }
+        }
+
+        // Cambiar a la siguiente frase
+        function nextPhrase() {
+            currentPhraseIndex = (currentPhraseIndex + 1) % phrases.length;
+            targetPhraseEl.textContent = phrases[currentPhraseIndex];
+            userResultEl.textContent = "Tu pronunciación aparecerá aquí...";
+            scoreResultEl.textContent = "";
+        }
+    </script>
 </body>
 </html>
